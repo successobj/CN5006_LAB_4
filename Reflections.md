@@ -88,14 +88,45 @@ The final gender and marital-status aggregation was particularly useful because 
 Overall, Week 2 gave me practical experience using MongoDB Compass for CRUD operations and data aggregation. I now have a clearer understanding of how MongoDB can be used to store, retrieve, modify and analyse data. This provides a useful foundation for using MongoDB with Node.js later in the module.
 
 ---
-
 ## Week 3
 
 ### Lab Activities
 
+#### Exercise 1 - Employee Information Function
+
+In this exercise, I created an EmployeeInfo function that accepts a name and salary as parameters. I used the function to display my name and monthly salary in the terminal.
+
+![Week 3 Exercise 1 Employee Information](Week3_Exercise1_EmployeeInfo.png)
+
+#### Exercise 2 - Arrow Function
+
+In this exercise, I created an arrow function called EmpSkills. I used parameters to display my name, student ID, programming skill and lab group in the terminal.
+
+![Week 3 Exercise 2 Arrow Function](Week3_Exercise2_ArrowFunction.png)
+
+#### Exercise 3 - Local Modules
+
+In this exercise, I worked with local Node.js modules using StudentInfo.js and Person.js. I exported information and functions from these files and imported them into index.js using require(). The output displayed my student information, campus, date of birth, grade and person information.
+
+![Week 3 Exercise 3 Local Modules](Week3_Exercise3_LocalModules.png)
+
+#### Exercise 4 - Node.js OS Core Module
+
+In this exercise, I used the Node.js OS core module to retrieve information about my computer. The output displayed the operating system, architecture, hostname, total memory, free memory and home directory.
+
+![Week 3 Exercise 4 OS Module](Week3_Exercise1_OSModule.png)
+
 ### Portfolio Exercise
 
+For the portfolio task, I created PortfolioTask.js and used Node.js to display my student name, student ID and lab group. I also used the Date object to display the current date and time, the OS module to display the operating system and an arrow function to generate a verification number.
+
+![Week 3 Portfolio Task](Week3_PortfolioTask.png)
+
 ### Reflection
+
+This week helped me understand how functions and modules work in Node.js. I started by creating a function that accepted information through parameters and then learned how to rewrite a function using arrow function syntax. I also learned how to create my own local modules, export information from one JavaScript file and import it into another file using require().
+
+I also used the Node.js OS core module to retrieve information about my computer. For the portfolio task, I combined some of what I learned by displaying my student details, date and time, operating system and a generated verification number. Overall, this week helped me understand how Node.js modules can be used to organise code into separate files and reuse functions and information in a program.
 
 ---
 

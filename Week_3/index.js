@@ -26,7 +26,7 @@ const Person = require('./Person');
 
 console.log("\n--- Student Information ---");
 console.log("Student Name:", StudentInfo.getName());
-console.log("Campus:", StudentInfo.Location);
+console.log("Campus:", StudentInfo.Location());
 console.log("Date of Birth:", StudentInfo.dob);
 console.log("Grade:", StudentInfo.Studentgrade(60));
 
