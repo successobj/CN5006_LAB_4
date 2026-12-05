@@ -354,7 +354,10 @@ Overall, this lab improved my confidence in developing full-stack applications a
 
 ### GitHub Repository
 
-[Week 10 – Online Book Library Application](INSERT_WEEK10_GITHUB_LINK_HERE)
+[Week 10 – Online Book Library Application]### GitHub Repository
+
+[Week 10 – Online Book Library Application]
+(https://github.com/successobj/CN5006_LAB_4/tree/main/Week10)
 
 
 
