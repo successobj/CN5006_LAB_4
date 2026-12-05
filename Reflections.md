@@ -174,3 +174,187 @@ The component includes an input box where the user can enter a discount percenta
  I learned how to create and use functional components in React. I started by setting up a React project using Vite and running it on my local server. I then created a Welcome component and learned how to use props to pass my name from main.jsx to another component. This helped me understand how information can be passed between React components.
 
 I also created a Product component that calculated the VAT on a product using a value entered by the user. For the portfolio task, I used what I learned from the VAT example to create a Discount Calculator. The main challenge I had was setting up the React project because the automatic npm installation initially gave me an error. I solved this by installing the dependencies manually. Overall, this week helped me understand React functional components, props, user input and how functions can be used to perform calculations and display results on a webpage.
+---
+
+## Week 4
+
+### Lab Activities
+
+### Portfolio Exercise
+
+### Reflection
+---
+
+
+
+## Week 9 Reflection
+
+In Week 9, I worked on building a full-stack Employee Management System using React for the frontend and Express.js, Node.js and MongoDB for the backend. I created and tested different React components for viewing employees, adding new employees and updating employee salaries. I also used React Router to navigate between the different components.
+
+### Employee List
+
+I tested the **Employee List** component which uses the Fetch API to retrieve employee records from the REST API. The records stored in MongoDB were successfully displayed in a table showing the employee's name, age, gender and salary.
+
+![**Screenshot: Week9_EmployeeList.png**](Week9/Week9_EmployeeList.png)
+
+### Add Employee
+
+I tested the **Add Employee** component by entering the details of a new employee called John Test. When I submitted the form, the application displayed the message **"Employee inserted successfully"**. I then checked the Employee List and confirmed that the new employee had been added to the database.
+
+![**Screenshot: Week9_AddEmployee.png**](Week9/Week9_AddEmployee.png)
+
+### Update Employee
+
+I also tested the **Update Employee** component by changing the salary of all male employees to £5500. The application returned the message **"Matched 2 record(s), Updated 2 record(s)"**. I checked the Employee List afterwards and confirmed that the salaries had been updated successfully.
+![Week9_UpdateEmployee.png](Week9_UpdateEmployee.png)
+
+### Portfolio Task – Employee Counter
+
+For the portfolio task, I created a new React functional component called EmployeeCounter. I used `useState` to store the employee count and `useEffect` to call the `/api/persons/count` REST API when the component loads. The API returns the total number of employee records stored in MongoDB, and the component displays this number on the page.
+
+When I tested the component, it displayed **Total Employees: 3**, which matched the number of employees stored in the database.
+
+![Week 9 Employee Count](Week9_EmployeeCount.png)
+
+### Reflection
+
+This week helped me understand how the frontend and backend of a web application communicate through REST APIs. I gained more experience using React components, React Router, `useState`, `useEffect` and the Fetch API. I also learned how React can retrieve data from an Express backend and display information stored in MongoDB. Building and testing the Employee Counter helped me understand more clearly how a React component can request data from an API and update the user interface with the result.
+
+
+## Week 10 Reflection
+
+### Single Page MERN Application – Online Book Library
+
+In Week 10, I developed a full-stack Online Book Library application using MongoDB, Express, React and Node.js (MERN). The purpose of this lab was to understand how the frontend and backend of a web application communicate using Axios and REST APIs to perform CRUD operations.
+
+I started by setting up the backend application and installing the required dependencies, including Express, Mongoose, MongoDB, CORS and dotenv. I configured my MongoDB Atlas connection using a .env file to protect my database credentials.
+
+I also created a Mongoose schema to define the structure of the book collection, including the book title, author, publication year, topic and format.
+
+![Book Schema](Week10/Week10_BookSchema.png)
+
+The screenshot above shows the Mongoose schema used to define the structure of the book records stored in MongoDB.
+
+![Backend Connection](Week10/Week10_BackendConnection.png)
+
+The screenshot above shows the successful connection to MongoDB Atlas and the Express server running on port 5000.
+
+### Backend REST API Testing
+
+I configured the Express server with different routes to add, retrieve, update and delete books. Before developing the frontend, I tested the backend routes using PowerShell and the built-in browser in Visual Studio Code.
+
+![About Route](Week10/Week10_AboutRoute.png)
+
+The screenshot above shows the about route returning application information and the total number of books in the database using the countDocuments() method.
+
+![Add Book](Week10/Week10_AddBook.png)
+
+The screenshot above shows how I used a POST request in PowerShell to add a new book to MongoDB.
+
+![Retrieve All Books](Week10/Week10_AllBooks.png)
+
+The screenshot above shows the successful retrieval of book records from MongoDB using the allbooks endpoint.
+
+![Retrieve Book by ID](Week10/Week10_GetBookByID.png)
+
+I also tested how to retrieve an individual book using its unique MongoDB ID and the findById() method.
+
+![Update Book](Week10/Week10_UpdateBookVerified.png)
+
+The screenshot above shows the updated book details after changing the book title, publication year and format using the findByIdAndUpdate() method.
+
+![Delete Book](Week10/Week10_DeleteBookVerified.png)
+
+The screenshot above shows an empty array after deleting the test book, confirming that the delete operation was successful.
+
+### Frontend Development
+
+After completing the backend, I created the frontend application using React and Vite. I installed Axios, Bootstrap and React Router to support communication with the backend, styling and navigation between the different components.
+
+I used five main React components in the application:
+
+- AddBook.jsx – Adds new books to the database.
+- BookUpdate.jsx – Retrieves and updates existing book records.
+- Delete_Book.jsx – Deletes selected book records.
+- DisplayData.jsx – Displays the book records in a table.
+- DsplyBk_fncCompt.jsx – Retrieves book records from the backend using Axios.
+
+I configured the routes in App.jsx using BrowserRouter, Routes, Route and Link. This allowed users to navigate between different parts of the application without reloading the entire page.
+
+![Frontend Interface](Week10/Week10_FrontendInterface.png)
+
+The screenshot above shows the initial Online Book Library frontend interface developed using React and Bootstrap.
+
+### Communication Between Frontend and Backend
+
+I used Axios to establish communication between the React frontend running on port 5173 and the Express REST API running on port 5000.
+
+I learned how to use axios.get() to retrieve book records and axios.post() to add, update and delete records. The data entered into the React form was stored in state variables using the useState hook and sent to the backend in JSON format.
+
+I also used the useEffect hook to retrieve existing data from the backend and useParams to access the unique ID of a selected book when updating or deleting a record.
+
+The Express server received the requests, while Mongoose handled the database operations in MongoDB.
+
+### Frontend CRUD Operations
+
+![Add Book Success](Week10/Week10_FrontendAddBookImproved.png)
+
+The screenshot above shows the improved Add Book form with a successful submission notification, visible publication year and a disabled submission button while processing the request.
+
+![Update Book Success](Week10/Week10_FrontendUpdateBookSuccess.png)
+
+The screenshot above shows the successful update of an existing book through the React frontend. I also added automatic navigation back to the book list after a successful update.
+
+![Delete Book Confirmation](Week10/Week10_FrontendDeleteConfirmation.png)
+
+I improved the delete component by adding a confirmation screen to prevent users from accidentally deleting a book. Users can either confirm the deletion or cancel the operation.
+
+![Delete Book Success](Week10/Week10_FrontendDeleteSuccess.png)
+
+The screenshot above shows the success notification after deleting a book through the frontend.
+
+![Final Book List](Week10/Week10_FrontendDeleteVerified.png)
+
+The screenshot above shows the remaining book records after successfully completing the frontend CRUD operations.
+
+### Challenges Encountered
+
+During this lab, I encountered several challenges. Initially, PowerShell prevented me from running npm commands due to its execution policy. I resolved this by using npm.cmd instead.
+
+I also experienced an error during the automatic installation of the Vite application. I resolved this by manually installing the frontend dependencies and starting the development server.
+
+Another challenge was that the original Add Book component did not display a success notification after submitting a book. This caused me to submit the same book multiple times, creating duplicate records in the database.
+
+To resolve this, I modified the component using async/await and try/catch to provide success and error notifications. I also added automatic form resetting and disabled the submission button while processing the request.
+
+I applied similar improvements to the Update Book component and introduced a confirmation screen for the Delete Book component. These changes helped improve the functionality and usability of the application.
+
+### Application to My Coursework
+
+For my Hospital Management System group coursework, I would plan to create six main React components:
+
+1. AddPatient.jsx – To register new patients.
+2. DisplayPatients.jsx – To display patient records.
+3. UpdatePatient.jsx – To update patient information.
+4. DeletePatient.jsx – To delete patient records.
+5. SearchPatient.jsx – To search and filter patient records.
+6. DepartmentStatistics.jsx – To display aggregated patient information by department.
+
+The components would communicate with the backend REST API using Axios and retrieve or modify patient information stored in MongoDB.
+
+The knowledge gained from this lab will help me understand how the frontend and backend of our Hospital Management System work together.
+
+### Reflection
+
+This week's lab helped me develop a better understanding of full-stack web application development using the MERN stack. I learned how to configure a backend REST API, connect MongoDB to an Express server and develop a React frontend that communicates with the backend using Axios.
+
+I also gained practical experience using React hooks, React Router, asynchronous JavaScript functions and CRUD operations. Testing the backend separately before connecting the frontend helped me understand how to identify and resolve errors more effectively.
+
+Overall, this lab improved my confidence in developing full-stack applications and helped me understand the importance of error handling, form validation, user feedback and protecting database credentials. I was particularly pleased that I was able to improve the original application by adding success notifications, confirmation messages and other usability features.
+
+### GitHub Repository
+
+[Week 10 – Online Book Library Application](INSERT_WEEK10_GITHUB_LINK_HERE)
+
+
+

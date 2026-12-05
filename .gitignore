@@ -1,5 +1,19 @@
+# Node.js dependencies
 node_modules/
-**/node_modules/
+
+# Vite cache and generated build files
 .vite/
-**/.vite/
+dist/
+
+# VS Code workspace files
 *.code-workspace
+
+# Confidential environment variables
+.env
+.env.*
+
+# Original Week 10 tutorial archives
+/Week10/**/*.zip
+
+# Original frontend component copies
+/Week10/FrontEnd JSX Components-20261202/
