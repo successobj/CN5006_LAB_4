@@ -1,92 +1,130 @@
 const express = require('express');
+const fs = require('fs');
+const mongoose = require('mongoose');
+const path = require('path');
+
+require('dotenv').config({
+    path: path.join(__dirname, '.env')
+});
+
+const {
+    insertOne,
+    findAll,
+    countDocuments,
+    findFemalesOver30,
+    deleteManyPersons,
+    updateManyPersons
+} = require('./Week4lab');
 
 const app = express();
-const fs= require('fs')
-// Built-in middleware for parsing form data and JSON
+const PORT = 5000;
+
+// Middleware for parsing form data and JSON
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// MongoDB connection
+const MONGO_URI = process.env.MONGO_URI;
 
 // Home route
 app.get('/', (req, res) => {
     res.send('Hello! This is my first Express application.');
 });
 
-// Start server
-const PORT = 5000;
-
-app.get('/about', function (req, res) {
+// About route
+app.get('/about', (req, res) => {
     res.send('This is a basic Express application');
 });
 
-app.get('/users/:userId/books/:bookId', function (req, res) {
+// Route parameters
+app.get('/users/:userId/books/:bookId', (req, res) => {
     res.send(req.params);
 });
 
+// Retrieve all students
 app.get('/GetStudents', (req, res) => {
-    fs.readFile('./Students.json', 'utf8', (err, data) => {
 
-        if (err) {
-            return res.status(500).json({
-                status: false,
-                statusCode: 500,
-                message: 'Error reading Students.json'
-            });
-        }
+    fs.readFile(
+        path.join(__dirname, 'Students.json'),
+        'utf8',
+        (err, data) => {
 
-        res.status(200).json({
-            status: true,
-            statusCode: 200,
-            requestedAt: new Date().toISOString(),
-            requestUrl: req.originalUrl,
-            requestMethod: req.method,
-            studentData: JSON.parse(data)
-        });
-    });
-});
+            if (err) {
+                return res.status(500).json({
+                    status: false,
+                    statusCode: 500,
+                    message: 'Error reading Students.json'
+                });
+            }
 
-app.get('/GetStudent/:id', (req, res) => {
-
-    console.log("GetStudent called");
-
-    fs.readFile(__dirname + "/Students.json", "utf8", (err, data) => {
-
-        if (err) {
-            return res.status(500).json({
-                status: false,
-                statusCode: 500,
-                message: "Error reading Students.json"
-                
-            });
-        }
-
-        const students = JSON.parse(data);
-        const student = students["Student" + req.params.id];
-
-        console.log(student);
-
-        if (student) {
-            res.status(200).json(student);
-        } else {
-            res.status(404).json({
-                status: false,
-                statusCode: 404,
-                message: "Student Not Found",
+            res.status(200).json({
+                status: true,
+                statusCode: 200,
                 requestedAt: new Date().toISOString(),
                 requestUrl: req.originalUrl,
-                requestMethod: req.method
+                requestMethod: req.method,
+                studentData: JSON.parse(data)
             });
         }
-    });
-});
-// showing html form
-app.get('/studentinfo', (req, res) => {
-    res.sendFile('StudentInfo.html', { root: __dirname });
+    );
 });
 
+// Retrieve an individual student
+app.get('/GetStudent/:id', (req, res) => {
+
+    console.log('GetStudent called');
+
+    fs.readFile(
+        path.join(__dirname, 'Students.json'),
+        'utf8',
+        (err, data) => {
+
+            if (err) {
+                return res.status(500).json({
+                    status: false,
+                    statusCode: 500,
+                    message: 'Error reading Students.json'
+                });
+            }
+
+            const students = JSON.parse(data);
+            const student = students['Student' + req.params.id];
+
+            console.log(student);
+
+            if (student) {
+
+                res.status(200).json(student);
+
+            } else {
+
+                res.status(404).json({
+                    status: false,
+                    statusCode: 404,
+                    message: 'Student Not Found',
+                    requestedAt: new Date().toISOString(),
+                    requestUrl: req.originalUrl,
+                    requestMethod: req.method
+                });
+            }
+        }
+    );
+});
+
+// Display student registration form
+app.get('/studentinfo', (req, res) => {
+
+    res.sendFile('StudentInfo.html', {
+        root: __dirname
+    });
+
+});
+
+// Process student registration form
 app.post('/submit-data', (req, res) => {
 
     const name = req.body.firstName + ' ' + req.body.lastName;
-    const age = req.body.myAge 
+    const age = req.body.myAge;
     const Gender = ' Gender: ' + req.body.gender;
     const qual = 'Qualification: ' + req.body.Qual;
 
@@ -103,24 +141,8 @@ app.post('/submit-data', (req, res) => {
         }
     });
 });
-app.use(express.urlencoded({ extended: true }));
-const mongoose = require('mongoose');
-const {
-    insertOne,
-    findAll,
-    countDocuments,
-    findFemalesOver30,
-    deleteManyPersons,
-    updateManyPersons
-} = require('./Week4lab');
 
-const MONGO_URI = 'mongodb://localhost:27017/Employee';  // if you are using the mongdb at your system
-const MONGO_URI = 'mongodb+srv://yourusername:yourpassword@cluster0.tqdie1c.mongodb.net/Employee';
-
-mongoose.connect(MONGO_URI)
-    .then(() => console.log('Connected to MongoDB'))
-    .catch(err => console.log(err));
-
+// Insert a person into MongoDB
 app.post('/insertOne', async (req, res) => {
 
     try {
@@ -134,7 +156,7 @@ app.post('/insertOne', async (req, res) => {
 
         res.status(201).json({
             status: true,
-            message: "Person inserted successfully",
+            message: 'Person inserted successfully',
             data: result
         });
 
@@ -144,9 +166,10 @@ app.post('/insertOne', async (req, res) => {
             status: false,
             message: err.message
         });
-
     }
 });
+
+// Display person registration form
 app.get('/Showform', (req, res) => {
 
     res.sendFile('Personform.html', {
@@ -154,19 +177,50 @@ app.get('/Showform', (req, res) => {
     });
 
 });
+
+// Retrieve all persons from MongoDB
 app.get('/persons', async (req, res) => {
+
     try {
-        console.log("calling all find")
+
         const result = await findAll();
+
         res.json(result);
-        console.log("result")
+
     } catch (err) {
-        res.status(500).json(err);
+
+        res.status(500).json({
+            status: false,
+            message: err.message
+        });
     }
-   
 });
 
+// Connect to MongoDB and start the server
+async function startServer() {
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+    if (!MONGO_URI) {
+
+        console.error('MONGO_URI is missing from the .env file');
+        process.exit(1);
+    }
+
+    try {
+
+        await mongoose.connect(MONGO_URI);
+
+        console.log('Connected to MongoDB successfully');
+
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+
+    } catch (err) {
+
+        console.error('MongoDB connection failed. Check your configuration.');
+
+        process.exit(1);
+    }
+}
+
+startServer();
