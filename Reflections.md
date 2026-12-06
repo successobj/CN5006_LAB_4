@@ -300,7 +300,7 @@ I also created a Product component that calculated the VAT on a product using a 
 
 In this exercise, I created a Click Counter using the React useState hook. This helped me understand how state variables are used to store values and update the user interface when a button is clicked.
 
-![Click Counter](Week_8/Week%208%20Task%201.png)
+![Click Counter](Week_8/Week8_Task1_ClickCounter.png)
 
 The screenshot above shows the working Click Counter application.
 
@@ -316,9 +316,18 @@ The screenshot above shows the Emoji Counter displaying different reaction count
 
 For my portfolio task, I developed a Mood Weather Widget that allowed users to select between Happy, Sad and Excited moods. I used React state management to update the displayed mood and its corresponding weather information.
 
-![Mood Weather Widget](Week_8/Week8_Portfolio_MoodWeather.png)
+![Happy Mood](Week_8/Happy.png)
 
-The screenshot above shows the completed Mood Weather Widget.
+The screenshot above shows the Mood Weather Widget when the Happy mood is selected.
+
+![Sad Mood](Week_8/Sad.png)
+
+The screenshot above shows the application when the Sad mood is selected.
+
+![Excited Mood](Week_8/Excited.png)
+
+The screenshot above shows the application when the Excited mood is selected.
+
 
 ### Reflection
 
