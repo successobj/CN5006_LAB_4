@@ -128,25 +128,143 @@ This week helped me understand how functions and modules work in Node.js. I star
 
 I also used the Node.js OS core module to retrieve information about my computer. For the portfolio task, I combined some of what I learned by displaying my student details, date and time, operating system and a generated verification number. Overall, this week helped me understand how Node.js modules can be used to organise code into separate files and reuse functions and information in a program.
 
----
+## Week 4 Reflection
 
-## Week 4
+### MongoDB and Mongoose
 
-### Lab Activities
+In Week 4, I learned how to connect a Node.js application to MongoDB using Mongoose and perform different database operations. I worked with a Person schema containing fields such as name, age, gender and salary.
 
-### Portfolio Exercise
+### Inserting a Document
+
+![Insert One Document](Week_4/insertone.png)
+
+The screenshot above shows how I inserted a new person record into MongoDB.
+
+### Retrieving All Documents
+
+![Find All Documents](Week_4/findall.png)
+
+The screenshot above shows the retrieval of all person records from the database using the find() method.
+
+### Counting Documents
+
+![Count Documents](Week_4/countdocuments.png)
+
+The screenshot above shows how I used the countDocuments() method to determine the number of records in the collection.
+
+### Filtering Documents
+
+![Female Persons Over 30](Week_4/femaleover30.png)
+
+In this exercise, I retrieved female persons above the age of 30 by applying multiple conditions to the database query.
+
+### Updating Documents
+
+![Update Persons](Week_4/updatepersons.png)
+
+The screenshot above shows how I updated existing person records in the database.
+
+### Deleting Documents
+
+![Delete Persons](Week_4/deletpersons.png)
+
+The screenshot above shows how I performed a delete operation to remove selected person records from MongoDB.
 
 ### Reflection
----
 
-## Week 5
+This week's lab helped me understand how Mongoose allows a Node.js application to communicate with MongoDB. I learned how to define a schema and perform CRUD operations, including inserting, retrieving, updating and deleting documents.
 
-### Lab Activities
+I also learned how to apply conditions when querying a database. Retrieving female persons above the age of 30 helped me understand how multiple conditions can be combined to obtain specific results.
 
-### Portfolio Exercise
+Initially, I found it challenging to understand the relationship between MongoDB, Mongoose schemas and JavaScript functions. However, completing each exercise helped me understand how these components work together.
+
+Overall, this lab improved my understanding of database management and prepared me for developing backend applications that interact with MongoDB.
+
+## Week 5 Reflection
+
+### Express.js and REST API Development
+
+In Week 5, I learned how to develop a web server using Express.js and connect it to MongoDB. The lab focused on creating routes, handling HTTP requests and performing CRUD operations through a REST API.
+
+### Creating an Express Server
+
+![Express Server](Week_5/expressserver.png)
+
+The screenshot above shows the Express server created and tested during the practical exercise.
+
+### Retrieving Student Information
+
+![Student ID 1](Week_5/getstudentid_1.png)
+
+![Student ID 2](Week_5/getstudentid_2.png)
+
+![Student ID 3](Week_5/getstudentid_3.png)
+
+![Student ID 4](Week_5/getstudentid_4.png)
+
+The screenshots above show how I tested the retrieval of student information using different student IDs. This exercise helped me understand how route parameters can be used to retrieve specific information.
+
+### Student Registration Form
+
+![Student Registration Form](Week_5/student%20registrationform.png)
+
+The screenshot above shows the student registration form used to collect information from the user.
+
+![Student Form POST Response](Week_5/Student_Form_POST_Response.png)
+
+The screenshot above shows the response returned by the server after submitting the student registration form using a POST request.
+
+### Connecting Express to MongoDB
+
+After completing the Express routing exercises, I connected the server to MongoDB and developed REST API endpoints to perform CRUD operations on person records.
+
+### Retrieving All Persons
+
+![Retrieve All Persons](Week_5/MongoDB_GET_All_Persons.png)
+
+The screenshot above shows the retrieval of person records from MongoDB through a GET request.
+
+### Retrieving a Person by ID
+
+![Retrieve Person by ID](Week_5/getpersonbyid.png)
+
+The screenshot above shows how I retrieved an individual person record using its unique MongoDB ID.
+
+### Adding a New Person
+
+![POST Person](Week_5/postperson.png)
+
+The screenshot above shows how I sent a POST request to add a new person record to the database.
+
+![Verify New Person](Week_5/verifynewperson.png)
+
+The screenshot above shows the verification of the newly added person record.
+
+### Updating a Person
+
+![Verify Updated Person](Week_5/verifyupdatedperson.png)
+
+The screenshot above shows the verification of the updated person record after performing a PUT request.
+
+### Deleting a Person
+
+![Delete Person](Week_5/deleteperson.png)
+
+The screenshot above shows how I performed a DELETE request to remove a person record from the database.
+
+![Verify Deleted Person](Week_5/verifydeletedperson.png)
+
+The screenshot above shows the verification carried out after deleting the person record.
 
 ### Reflection
----
+
+This week's lab helped me understand how Express.js is used to develop web servers and REST APIs. I learned how to create different routes and use HTTP methods such as GET, POST, PUT and DELETE to communicate with a database.
+
+I also learned how route parameters are used to retrieve specific records and how req.body allows the server to access information submitted through HTTP requests.
+
+Connecting Express to MongoDB helped me understand how a backend application retrieves and modifies data. I initially found it challenging to understand how the HTTP requests worked, but testing each endpoint individually helped me identify and resolve errors.
+
+Overall, this lab improved my understanding of backend development and how REST APIs allow applications to communicate with databases. The knowledge gained will also be useful when developing the backend of my Hospital Management System coursework.
 
 ## Week 7
 
@@ -176,14 +294,45 @@ The component includes an input box where the user can enter a discount percenta
 I also created a Product component that calculated the VAT on a product using a value entered by the user. For the portfolio task, I used what I learned from the VAT example to create a Discount Calculator. The main challenge I had was setting up the React project because the automatic npm installation initially gave me an error. I solved this by installing the dependencies manually. Overall, this week helped me understand React functional components, props, user input and how functions can be used to perform calculations and display results on a webpage.
 ---
 
-## Week 4
+## Week 8 Reflection
 
-### Lab Activities
+### Task 1 – Click Counter
 
-### Portfolio Exercise
+In this exercise, I created a Click Counter using the React useState hook. This helped me understand how state variables are used to store values and update the user interface when a button is clicked.
+
+![Click Counter](Week_8/Week%208%20Task%201.png)
+
+The screenshot above shows the working Click Counter application.
+
+### Task 2 – Emoji Counter
+
+In the second exercise, I developed an Emoji Counter with three different reactions: Love, Like and Sad. Each reaction had its own counter, which increased whenever the corresponding button was clicked.
+
+![Emoji Counter](Week_8/Week8_Task2_EmojiCounter.png)
+
+The screenshot above shows the Emoji Counter displaying different reaction counts.
+
+### Portfolio Task – My Mood Weather Widget
+
+For my portfolio task, I developed a Mood Weather Widget that allowed users to select between Happy, Sad and Excited moods. I used React state management to update the displayed mood and its corresponding weather information.
+
+![Mood Weather Widget](Week_8/Week8_Portfolio_MoodWeather.png)
+
+The screenshot above shows the completed Mood Weather Widget.
 
 ### Reflection
----
+
+This week's lab helped me understand how React Hooks can be used to manage state within functional components.
+
+Through the Click Counter and Emoji Counter exercises, I learned how to use the useState hook to store values and update them when users interact with buttons. I also learned how React automatically updates the user interface when the state changes.
+
+For my portfolio task, I applied this knowledge by developing a Mood Weather Widget. This helped me understand how conditional rendering can be used to display different information depending on the user's selected mood.
+
+One of the challenges was understanding how state variables, event handlers and JSX work together. Completing the practical exercises helped me become more comfortable with these concepts and understand how to create interactive React components.
+
+I also gained a better understanding of how functional components can be reused and how user interactions can be handled without reloading the entire page.
+
+Overall, this lab improved my confidence in React development and prepared me for developing more complex frontend applications that require state management and user interaction.
 
 
 
